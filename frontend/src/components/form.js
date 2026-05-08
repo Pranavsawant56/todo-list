@@ -8,18 +8,25 @@ export default function Form() {
     const [todos, setTodos] = useState([]);
     const handlesubmit = (e) => {
         e.preventDefault();
+
         setTodos([...todos, todo]);
         setTodo('');
     }
     return (
         <div className="flex justify-center">
 
-            <div>
+            <div className="">
                 <h1 className="text-2xl my-4 font-bold bg-blue-300 inline-block py-2 px-6 rounded-lg shadow-lg hover:bg-blue-400 transition-colors">create todos</h1>
-                <form className="border border-black " onSubmit={handlesubmit}>
-                    <input placeholder="add todos" value={todo} onChange={(e) => setTodo(e.target.value)} />
-                    <button type="submit">add todos</button>
+                <form className=" " onSubmit={handlesubmit}>
+                    <input className="border border-black rounded-lg py-2 px-4 m-2" placeholder="add todos" value={todo} onChange={(e) => setTodo(e.target.value)} required />
+                    <button className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors" type="submit">add todos</button>
                 </form>
+            </div>
+            <div className="p-10 bg-green-100 position-absolute top-30 right-0">
+
+                {todos.map((t, index) => (
+                    <li className="bg-gray-200 rounded-xl shadow-lg py-2 px-4 my-2" key={index}>{t}</li>
+                ))}
             </div>
         </div >
     );
