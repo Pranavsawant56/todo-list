@@ -17,6 +17,15 @@ export default function Form() {
         newtodos.splice(index,1);
         setTodos(newtodos);
     }
+    const handleEdit =(index)=>{
+        const newtodos = [...todos];
+        const newtodo = prompt("edit todo",newtodos[index]);
+        if(newtodo){
+            newtodos[index] = newtodo;
+            setTodos(newtodos);
+        }
+        
+    }
     return (
         <div className="flex justify-center">
 
@@ -30,9 +39,10 @@ export default function Form() {
             <div className="p-10 bg-green-100 position-absolute top-30 right-0">
 
                 {todos.map((t, index) => (
-                    <div key={index} className="grid grid-cols-2 gap-4">
+                    <div key={index} className="grid grid-cols-3 gap-4">
                     <li className="bg-gray-200 rounded-xl shadow-lg py-2 px-4 my-2" >{t}</li>
                     <button className="bg-red-500 text-white px-2 rounded-lg hover:bg-red-600 transition-colors" onClick={() => handledelete(index)}>Delete</button>
+                    <button className="bg-green-500 text-white px-2 rounded-lg hover:bg-green-600 transition-colors" onClick={()=>handleEdit(index)}>Edit</button>
                     </div>
 
                 ))}
